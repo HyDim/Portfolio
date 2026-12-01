@@ -7,150 +7,130 @@
 <title>Dimitar Fartunov, Frontend Game Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="./assets/shipped/jackpot-hour-bg.webp">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="./assets/shipped/massive-piggy-bg.webp">
 <style>
   :root {
-    --ink:    #17112E;
-    --panel:  #211946;
-    --line:   #3A2F66;
-    --text:   #EEE8F7;
-    --muted:  #A89DC9;
-    --gold:   #F2C14E;
-    --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
-    --body:    'Hanken Grotesk', system-ui, sans-serif;
-    --measure: 68ch;
+    --plum:  #24104A;
+    --deep:  #12062A;
+    --line:  #3E2470;
+    --pink:  #FF4FA0;
+    --white: #FFFFFF;
+    --soft:  #C9B8F0;
+    --ov:    18 6 42;
+    --display: 'Anton', 'Impact', sans-serif;
+    --body:    'Manrope', system-ui, sans-serif;
+    --measure: 66ch;
     --gutter:  clamp(1rem, 4vw, 3rem);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--ink); color: var(--text);
-    font: 400 1.0625rem/1.65 var(--body);
-    -webkit-font-smoothing: antialiased;
-  }
+  body { margin: 0; background: var(--plum); color: var(--white); font: 400 1.0625rem/1.65 var(--body); -webkit-font-smoothing: antialiased; }
   img { max-width: 100%; display: block; }
-  a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a { color: var(--pink); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
   a:hover { text-decoration-thickness: 2px; }
-  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
-  ::selection { background: var(--gold); color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 2px; }
+  ::selection { background: var(--pink); color: var(--deep); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .wrap { max-width: 76rem; margin-inline: auto; padding-inline: var(--gutter); }
 
-  .wrap { max-width: 72rem; margin-inline: auto; padding-inline: var(--gutter); }
+  /* Header over the hero */
+  .top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding-block: 1.1rem; }
+  .top-mark { font: 400 1.5rem/1 var(--display); letter-spacing: 0.03em; color: var(--white); text-decoration: none; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+  .top ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; }
+  .top nav a { color: var(--white); font-weight: 600; text-decoration: none; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+  .top nav a:hover { color: var(--pink); }
 
-  /* Top bar */
-  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
-  .top-name { font: 800 1.35rem/1 var(--display); letter-spacing: 0.02em; color: var(--text); text-decoration: none; }
-  .top nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
-  .top nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
-  .top nav a:hover { color: var(--text); }
-
-  /* Hero */
-  .hero { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-top: clamp(1.5rem, 5vw, 4rem); padding-bottom: clamp(3.5rem, 8vw, 6.5rem); }
-  .hero h1 {
-    font: 900 clamp(3.6rem, 10.5vw, 8.25rem)/0.86 var(--display);
-    text-transform: uppercase; letter-spacing: -0.005em; margin: 0 0 1.25rem;
+  /* Hero: full-bleed game art in three slanted slices */
+  .hero { position: relative; height: min(92vh, 820px); min-height: 620px; overflow: hidden; background: var(--deep); }
+  .slices { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .slice { position: relative; display: block; overflow: hidden; margin: 0 -6%; clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%); }
+  .slice img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  .slice:hover img, .slice:focus-visible img { transform: scale(1.04); }
+  .slice:nth-child(1) img { object-position: 40% 50%; }
+  .slice:nth-child(2) img { object-position: 70% 50%; }
+  .slice:nth-child(3) img { object-position: 62% 50%; }
+  .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgb(var(--ov) / 0.97) 6%, rgb(var(--ov) / 0.4) 46%, rgb(var(--ov) / 0.1) 72%); z-index: 1; }
+  .hero-text { position: absolute; left: 0; right: 0; bottom: clamp(1.75rem, 5vw, 3.75rem); z-index: 3; pointer-events: none; }
+  .hero-text a { pointer-events: auto; }
+  .hero h1 { font: 400 clamp(4.2rem, 13vw, 11.5rem)/0.85 var(--display); text-transform: uppercase; margin: 0; letter-spacing: 0.005em; text-shadow: 0 6px 30px rgba(0,0,0,0.4); }
+  .ribbon { display: inline-block; background: var(--pink); color: var(--deep); font: 400 clamp(1.3rem, 3vw, 2.1rem)/1 var(--display); text-transform: uppercase; letter-spacing: 0.03em; padding: 0.55rem 1.1rem; margin: 0.25rem 0 1.25rem; transform: rotate(-2.5deg); box-shadow: 0 8px 0 var(--deep); }
+  @keyframes stamp {
+    0%   { opacity: 0; transform: rotate(-9deg) scale(1.7); }
+    70%  { opacity: 1; transform: rotate(-1.5deg) scale(0.96); }
+    100% { opacity: 1; transform: rotate(-2.5deg) scale(1); }
   }
-  .hero-role { font: 600 clamp(1.35rem, 2.6vw, 1.9rem)/1.2 var(--display); letter-spacing: 0.01em; color: var(--gold); margin: 0 0 1.25rem; }
-  .hero-intro { max-width: 34rem; color: var(--muted); font-size: 1.125rem; margin: 0 0 2rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .btn { display: inline-block; padding: 0.75rem 1.35rem; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1.5px solid var(--gold); }
-  .btn-primary { background: var(--gold); color: var(--ink); }
-  .btn-primary:hover { background: #FFD46E; border-color: #FFD46E; }
-  .btn-ghost { color: var(--gold); }
-  .btn-ghost:hover { background: rgba(242,193,78,0.1); }
-
-  /* Reels: the one bold element */
-  .cabinet { margin: 0; }
-  .reels {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(6px, 1vw, 10px);
-    padding: clamp(8px, 1.4vw, 14px); border-radius: 18px;
-    background: #0D0920;
-    box-shadow: inset 0 0 0 2px rgba(242,193,78,0.55), inset 0 0 0 7px #0D0920, inset 0 0 0 8px rgba(242,193,78,0.18), 0 40px 90px -40px #000;
-  }
-  .reel { position: relative; display: block; aspect-ratio: 3 / 5; overflow: hidden; border-radius: 9px; background: #0D0920; }
-  .reel-strip { position: absolute; inset: 0; display: flex; flex-direction: column; will-change: transform; }
-  .reel-cell { position: relative; flex: 0 0 100%; height: 100%; }
-  .reel-art { width: 100%; height: 100%; object-fit: cover; }
-  .reel-cell.own::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,9,32,0.92) 0%, rgba(13,9,32,0) 42%); }
-  .reel-logo { position: absolute; left: 4%; right: 4%; bottom: 7%; z-index: 1; width: 92%; height: auto; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.7)); }
-  .reel-cell.own .reel-art { transition: transform 0.4s ease; }
-  .reel:hover .reel-cell.own .reel-art, .reel:focus-visible .reel-cell.own .reel-art { transform: scale(1.04); }
-  .cabinet figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 0.9rem; }
-
-  @keyframes spin {
-    0%   { transform: translateY(-500%); filter: blur(4px); }
-    80%  { filter: blur(0.5px); }
-    100% { transform: translateY(0); filter: none; }
-  }
-  .reels.spinning .reel-strip { animation: spin var(--dur) cubic-bezier(0.2, 0.75, 0.25, 1.06) var(--delay) both; }
-  @media (prefers-reduced-motion: reduce) { .reels.spinning .reel-strip { animation: none; } }
+  .ribbon.stamp { animation: stamp 0.55s cubic-bezier(0.2, 0.8, 0.3, 1.2) 0.35s both; }
+  @media (prefers-reduced-motion: reduce) { .ribbon.stamp { animation: none; } }
+  .hero-intro { max-width: 34rem; margin: 0 0 1.5rem; font-size: 1.15rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+  .btn { display: inline-block; padding: 0.8rem 1.35rem; border-radius: 6px; font-weight: 800; text-decoration: none; }
+  .btn-primary { background: var(--pink); color: var(--deep); }
+  .btn-primary:hover { background: #FF77B6; }
+  .btn-ghost { color: var(--white); box-shadow: inset 0 0 0 2px var(--white); }
+  .btn-ghost:hover { color: var(--pink); box-shadow: inset 0 0 0 2px var(--pink); }
 
   /* Sections */
-  section { padding-top: clamp(3.5rem, 7vw, 6rem); padding-bottom: 0.5rem; scroll-margin-top: 1rem; }
-  h2 { font: 800 clamp(2.4rem, 5vw, 3.6rem)/1 var(--display); margin: 0 0 1.75rem; letter-spacing: 0.005em; }
-  h3 { font: 700 1.5rem/1.15 var(--display); margin: 0 0 0.35rem; letter-spacing: 0.01em; }
-  .measure { max-width: var(--measure); }
-  .muted { color: var(--muted); }
+  section { padding-top: clamp(3.5rem, 7vw, 5.75rem); scroll-margin-top: 1rem; }
+  h2 { font: 400 clamp(2.8rem, 7vw, 5rem)/0.95 var(--display); text-transform: uppercase; margin: 0 0 1.75rem; letter-spacing: 0.01em; }
+  h3 { font: 800 1.35rem/1.25 var(--body); margin: 0 0 0.35rem; }
   p { margin: 0 0 1rem; }
+  .measure { max-width: var(--measure); }
+  .muted { color: var(--soft); }
 
-  /* About */
-  .about { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
-  .facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.6rem 1.25rem; align-content: start; padding: 1.25rem 1.5rem; border-left: 2px solid var(--gold); }
-  .facts dt { color: var(--muted); }
-  .facts dd { margin: 0; }
-
-  /* Work */
-  .role-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1.5rem; margin-bottom: 1rem; max-width: var(--measure); }
-  .role-head h3 { font-size: 1.9rem; }
-  .highlights { margin: 1.5rem 0 0; padding: 0; list-style: none; max-width: var(--measure); }
-  .highlights li { padding: 0.85rem 0; border-top: 1px solid var(--line); }
+  .role-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1.5rem; margin-bottom: 0.75rem; max-width: var(--measure); }
+  .role-head h3 { font-size: 1.5rem; }
+  .role-head span { color: var(--soft); }
+  .highlights { list-style: none; margin: 1.5rem 0 0; padding: 0; max-width: var(--measure); }
+  .highlights li { padding: 0.85rem 0 0.85rem 1.4rem; border-top: 1px solid var(--line); position: relative; }
   .highlights li:last-child { border-bottom: 1px solid var(--line); }
-  .highlights strong { font-weight: 600; }
-  .released { margin-top: 2.5rem; }
-  .released p { margin-bottom: 1rem; }
-  .game-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
-  .game-links a { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 6; padding: 0.75rem 1rem; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); text-decoration: none; }
-  .game-links a:hover { border-color: var(--gold); }
-  .game-links img { max-height: 70%; width: auto; }
+  .highlights li::before { content: ''; position: absolute; left: 0; top: 1.45rem; width: 0.55rem; height: 0.55rem; background: var(--pink); transform: rotate(45deg); }
+  .highlights strong { font-weight: 800; }
+  .released { margin-top: 2.75rem; }
+  .released h3 { font-size: 1.35rem; }
+  .game-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+  .game-links a { display: flex; align-items: center; justify-content: center; height: 7.5rem; padding: 1rem; border-radius: 10px; background: var(--deep); text-decoration: none; box-shadow: inset 0 0 0 1px var(--line); }
+  .game-links a:hover { box-shadow: inset 0 0 0 2px var(--pink); }
+  .game-links img { max-height: 80%; width: auto; }
 
-  /* Skills */
-  .skills { margin: 0; max-width: 60rem; }
+  .about { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
+  .facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.6rem 1.25rem; align-content: start; padding: 1.4rem 1.5rem; background: var(--deep); border-radius: 10px; }
+  .facts dt { color: var(--soft); }
+  .facts dd { margin: 0; font-weight: 600; }
+
+  .skills { margin: 0; max-width: 62rem; }
   .skills div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0.25rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--line); }
   .skills div:last-child { border-bottom: 1px solid var(--line); }
-  .skills dt { font-weight: 600; }
-  .skills dd { margin: 0; color: var(--muted); }
+  .skills dt { font-weight: 800; }
+  .skills dd { margin: 0; color: var(--soft); }
 
-  /* Education */
   .edu { max-width: var(--measure); margin-bottom: 2.25rem; }
-  .edu-meta { color: var(--muted); margin-bottom: 0.75rem; }
+  .edu-meta { color: var(--soft); margin-bottom: 0.75rem; }
+  .modules h4 { font: 600 1rem/1.4 var(--body); color: var(--soft); margin: 1.5rem 0 0.25rem; }
   details { border-top: 1px solid var(--line); }
   details:last-of-type { border-bottom: 1px solid var(--line); }
-  summary { cursor: pointer; padding: 0.8rem 0; font-weight: 500; list-style-position: outside; }
-  summary:hover { color: var(--gold); }
-  details[open] summary { color: var(--gold); }
-  details p { color: var(--muted); padding-bottom: 0.5rem; }
-  .modules h4 { font: 600 1rem/1.4 var(--body); color: var(--muted); margin: 1.5rem 0 0.25rem; }
+  summary { cursor: pointer; padding: 0.8rem 0; font-weight: 600; }
+  summary:hover, details[open] summary { color: var(--pink); }
+  details p { color: var(--soft); padding-bottom: 0.5rem; }
 
-  /* Projects */
   .projects { list-style: none; margin: 0; padding: 0; max-width: var(--measure); }
   .projects li { padding: 1.25rem 0; border-top: 1px solid var(--line); }
   .projects li:last-child { border-bottom: 1px solid var(--line); }
-  .projects p { color: var(--muted); margin: 0.25rem 0 0.4rem; }
-  .stack { color: var(--muted); font-size: 0.95rem; }
+  .projects p { color: var(--soft); margin: 0.25rem 0 0.4rem; }
+  .stack { color: var(--soft); font-size: 0.95rem; }
 
-  /* Contact */
-  .contact { padding-bottom: 4rem; }
-  .contact-email { display: inline-block; font: 800 clamp(1.7rem, 5.5vw, 3.4rem)/1.05 var(--display); letter-spacing: 0.01em; margin: 0.5rem 0 1.5rem; overflow-wrap: anywhere; }
-  .contact-links { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; list-style: none; margin: 0; padding: 0; }
-  footer { border-top: 1px solid var(--line); padding-top: 1.5rem; padding-bottom: 2.5rem; color: var(--muted); font-size: 0.95rem; }
+  .contact { padding-bottom: 4.5rem; }
+  .contact-email { display: inline-block; font: 400 clamp(1.9rem, 6vw, 4rem)/1.05 var(--display); letter-spacing: 0.01em; margin: 0.5rem 0 1.5rem; overflow-wrap: anywhere; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; list-style: none; margin: 0; padding: 0; font-weight: 600; }
+  footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color: var(--soft); font-size: 0.95rem; }
 
-  @media (max-width: 880px) {
-    .hero, .about { grid-template-columns: minmax(0, 1fr); }
-    .hero { padding-top: 0.5rem; }
-    .cabinet { max-width: 34rem; }
+  @media (max-width: 860px) {
+    .top nav li:not(:last-child) { display: none; }
+    .hero { height: auto; min-height: 100svh; }
+    .slices { grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); }
+    .slice { margin: -4% 0; clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%); }
+    .about { grid-template-columns: minmax(0, 1fr); }
     .game-links { grid-template-columns: minmax(0, 1fr); }
-    .game-links a { aspect-ratio: auto; height: 5.5rem; }
     .skills div { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
@@ -158,7 +138,7 @@
 <body>
 
 <header class="top wrap">
-  <a class="top-name" href="#top">Dimitar Fartunov</a>
+  <a class="top-mark" href="#top" aria-label="Dimitar Fartunov, back to top">DF</a>
   <nav aria-label="Sections">
     <ul>
       <li><a href="#work">Work</a></li>
@@ -171,70 +151,23 @@
 </header>
 
 <main id="top">
-  <div class="hero wrap">
-    <div>
+  <div class="hero">
+    <div class="slices">
+      <a class="slice" href="https://www.octoplay.com/games/jackpot-hour-hold-win" target="_blank" rel="noopener noreferrer" aria-label="Jackpot Hour: Hold &amp; Win, a released game I worked on"><img src="./assets/shipped/jackpot-hour-bg.webp" alt=""></a>
+      <a class="slice" href="https://www.octoplay.com/games/break-the-massive-piggy" target="_blank" rel="noopener noreferrer" aria-label="Break the Massive Piggy, a released game I worked on"><img src="./assets/shipped/massive-piggy-bg.webp" alt=""></a>
+      <a class="slice" href="https://www.octoplay.com/games/elvis-presley-viva-las-jackpots" target="_blank" rel="noopener noreferrer" aria-label="Elvis Presley: Viva Las Jackpots, a released game I worked on"><img src="./assets/shipped/elvis-bg.webp" alt=""></a>
+    </div>
+    <div class="hero-text wrap">
       <h1>Dimitar<br>Fartunov</h1>
-      <p class="hero-role">Frontend game developer at DreamShot</p>
-      <p class="hero-intro">I build and ship HTML5 slot games for the browser with PixiJS v8, TypeScript and Spine, from Sofia, Bulgaria.</p>
+      <p class="ribbon stamp" id="ribbon">Frontend game developer</p>
+      <p class="hero-intro">I build and ship HTML5 slot games at DreamShot with PixiJS v8, TypeScript and Spine, from Sofia, Bulgaria.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#work">See my work</a>
+        <a class="btn btn-primary" href="#work">See the games</a>
         <a class="btn btn-ghost" href="mailto:dimitarfartunov@gmail.com">Email me</a>
         <a class="btn btn-ghost" href="./cv.pdf" download="Dimitar_Fartunov_CV.pdf">Download CV</a>
       </div>
     </div>
-    <figure class="cabinet">
-      <div class="reels" id="reels">
-        <a class="reel" href="https://www.octoplay.com/games/jackpot-hour-hold-win" target="_blank" rel="noopener noreferrer" style="--dur:1.15s;--delay:0.15s">
-          <div class="reel-strip">
-            <div class="reel-cell own"><img class="reel-art" src="./assets/shipped/jackpot-hour-bg.webp" alt="" style="object-position:50% 50%"><img class="reel-logo" src="./assets/shipped/jackpot-hour-logo.webp" alt="Jackpot Hour: Hold &amp; Win"></div>
-            <div class="reel-cell" aria-hidden="true"><img class="reel-art" src="./assets/shipped/massive-piggy-bg.webp" alt="" style="object-position:72% 50%"></div>
-            <div class="reel-cell" aria-hidden="true"><img class="reel-art" src="./assets/shipped/elvis-bg.webp" alt="" style="object-position:62% 50%"></div>
-            <div class="reel-cell" aria-hidden="true"><img class="reel-art" src="./assets/shipped/massive-piggy-bg.webp" alt="" style="object-position:72% 50%"></div>
-            <div class="reel-cell" aria-hidden="true"><img class="reel-art" src="./assets/shipped/elvis-bg.webp" alt="" style="object-position:62% 50%"></div>
-            <div class="reel-cell" aria-hidden="true"><img class="reel-art" src="./assets/shipped/massive-piggy-bg.webp" alt="" style="object-position:72% 50%"></div>
-          </div>
-        </a>
-        <a class="reel" href="https://www.octoplay.com/games/break-the-massive-piggy" target="_blank" rel="noopener noreferrer" style="--dur:1.45s;--delay:0.15s">
-          <div class="reel-strip">
-            <div class="reel-cell own"><img class="reel-art" src="./assets/shipped/massive-piggy-bg.webp" alt="" style="object-position:72% 50%"><img class="reel-logo" src="./assets/shipped/massive-piggy-logo.webp" alt="Break the Massive Piggy"></div>
-            <div class="reel-cell" aria-hidden="true"><img class="reel-art" src="./assets/shipped/jackpot-hour-bg.webp" alt="" style="object-position:50% 50%"></div>
-            <div class="reel-cell" aria-hidden="true"><img class="reel-art" src="./assets/shipped/elvis-bg.webp" alt="" style="object-position:62% 50%"></div>
-            <div class="reel-cell" aria-hidden="true"><img class="reel-art" src="./assets/shipped/jackpot-hour-bg.webp" alt="" style="object-position:50% 50%"></div>
-            <div class="reel-cell" aria-hidden="true"><img class="reel-art" src="./assets/shipped/elvis-bg.webp" alt="" style="object-position:62% 50%"></div>
-            <div class="reel-cell" aria-hidden="true"><img class="reel-art" src="./assets/shipped/jackpot-hour-bg.webp" alt="" style="object-position:50% 50%"></div>
-          </div>
-        </a>
-        <a class="reel" href="https://www.octoplay.com/games/elvis-presley-viva-las-jackpots" target="_blank" rel="noopener noreferrer" style="--dur:1.75s;--delay:0.15s">
-          <div class="reel-strip">
-            <div class="reel-cell own"><img class="reel-art" src="./assets/shipped/elvis-bg.webp" alt="" style="object-position:62% 50%"><img class="reel-logo" src="./assets/shipped/elvis-logo.webp" alt="Elvis Presley: Viva Las Jackpots"></div>
-            <div class="reel-cell" aria-hidden="true"><img class="reel-art" src="./assets/shipped/jackpot-hour-bg.webp" alt="" style="object-position:50% 50%"></div>
-            <div class="reel-cell" aria-hidden="true"><img class="reel-art" src="./assets/shipped/massive-piggy-bg.webp" alt="" style="object-position:72% 50%"></div>
-            <div class="reel-cell" aria-hidden="true"><img class="reel-art" src="./assets/shipped/jackpot-hour-bg.webp" alt="" style="object-position:50% 50%"></div>
-            <div class="reel-cell" aria-hidden="true"><img class="reel-art" src="./assets/shipped/massive-piggy-bg.webp" alt="" style="object-position:72% 50%"></div>
-            <div class="reel-cell" aria-hidden="true"><img class="reel-art" src="./assets/shipped/jackpot-hour-bg.webp" alt="" style="object-position:50% 50%"></div>
-          </div>
-        </a>
-      </div>
-      <figcaption>Released games I&rsquo;ve worked on at DreamShot. Select one to open it on the publisher&rsquo;s site.</figcaption>
-    </figure>
   </div>
-
-  <section class="wrap" id="about" aria-labelledby="about-h">
-    <h2 id="about-h">About</h2>
-    <div class="about">
-      <div class="measure">
-        <p>I&rsquo;m a frontend game developer in Sofia, shipping HTML5 slot games in TypeScript with PixiJS v8 and Spine. Day to day I build gameplay features from start to finish: bonus and feature state flow, tweening and sprite animation, Spine integration, audio, and tracking down rendering and frame-rate problems.</p>
-        <p>My strongest background is C# and .NET. I studied Computer Science for three years at the University of Hull in England and graduated with First Class honours in 2026. I taught myself JavaScript and React, and now work in TypeScript every day.</p>
-        <p>I trained in industrial design before computer science, and it still shapes how I work: precision, polish, and a reason behind every decision.</p>
-      </div>
-      <dl class="facts">
-        <dt>Based in</dt><dd>Sofia, Bulgaria</dd>
-        <dt>Role</dt><dd>Frontend Game Developer, DreamShot</dd>
-        <dt>Degree</dt><dd>BSc Computer Science, First Class</dd>
-        <dt>Languages</dt><dd>Bulgarian (native), English (fluent)</dd>
-      </dl>
-    </div>
-  </section>
 
   <section class="wrap" id="work" aria-labelledby="work-h">
     <h2 id="work-h">Work</h2>
@@ -253,12 +186,28 @@
     </ul>
     <div class="released">
       <h3>Released games</h3>
-      <p class="muted">Open a game on the publisher&rsquo;s site.</p>
       <ul class="game-links">
         <li><a href="https://www.octoplay.com/games/jackpot-hour-hold-win" target="_blank" rel="noopener noreferrer"><img src="./assets/shipped/jackpot-hour-logo.webp" alt="Jackpot Hour: Hold &amp; Win" loading="lazy"></a></li>
         <li><a href="https://www.octoplay.com/games/break-the-massive-piggy" target="_blank" rel="noopener noreferrer"><img src="./assets/shipped/massive-piggy-logo.webp" alt="Break the Massive Piggy" loading="lazy"></a></li>
         <li><a href="https://www.octoplay.com/games/elvis-presley-viva-las-jackpots" target="_blank" rel="noopener noreferrer"><img src="./assets/shipped/elvis-logo.webp" alt="Elvis Presley: Viva Las Jackpots" loading="lazy"></a></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About</h2>
+    <div class="about">
+      <div class="measure">
+        <p>I&rsquo;m a frontend game developer in Sofia, shipping HTML5 slot games in TypeScript with PixiJS v8 and Spine. Day to day I build gameplay features from start to finish: bonus and feature state flow, tweening and sprite animation, Spine integration, audio, and tracking down rendering and frame-rate problems.</p>
+        <p>My strongest background is C# and .NET. I studied Computer Science for three years at the University of Hull in England and graduated with First Class honours in 2026. I taught myself JavaScript and React, and now work in TypeScript every day.</p>
+        <p>I trained in industrial design before computer science, and it still shapes how I work: precision, polish, and a reason behind every decision.</p>
+      </div>
+      <dl class="facts">
+        <dt>Based in</dt><dd>Sofia, Bulgaria</dd>
+        <dt>Role</dt><dd>Frontend Game Developer, DreamShot</dd>
+        <dt>Degree</dt><dd>BSc Computer Science, First Class</dd>
+        <dt>Languages</dt><dd>Bulgarian (native), English (fluent)</dd>
+      </dl>
     </div>
   </section>
 
@@ -345,14 +294,5 @@
 </main>
 
 <footer class="wrap">Dimitar Fartunov, Sofia, 2026</footer>
-
-<script>
-  // One orchestrated moment: the reels spin once when the page loads, then stop left to right.
-  (function () {
-    var reels = document.getElementById('reels');
-    if (!reels || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    reels.classList.add('spinning');
-  })();
-</script>
 </body>
 </html>
