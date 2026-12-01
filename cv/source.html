@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dimitar Fartunov, CV</title>
+<!-- Source for ../cv.pdf. Regenerate the PDF after editing (A4, print backgrounds on). -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 12mm 15mm 11mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 9.4pt/1.38 'Hanken Grotesk', Arial, sans-serif; color: #17181C; }
+  h1 { font-size: 24pt; line-height: 1; margin: 0 0 3pt; font-weight: 700; letter-spacing: -0.01em; }
+  .title { font-size: 11.5pt; font-weight: 600; color: #2B3A67; margin: 0 0 5pt; }
+  .contact { color: #444; margin: 0 0 10pt; }
+  .contact a { color: #2B3A67; text-decoration: none; }
+  h2 { font-size: 10.5pt; font-weight: 700; color: #2B3A67; margin: 10pt 0 4pt; padding-bottom: 2pt; border-bottom: 1px solid #C9CEDB; }
+  p { margin: 0 0 4pt; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .row h3 { font-size: 10.5pt; margin: 0; font-weight: 700; }
+  .when { color: #555; white-space: nowrap; }
+  .sub { color: #2B3A67; font-weight: 500; margin: 0 0 3pt; }
+  ul { margin: 2pt 0 6pt; padding-left: 13pt; }
+  li { margin-bottom: 2pt; }
+  .skills { display: grid; grid-template-columns: 31mm 1fr; gap: 2.5pt 8pt; margin: 0; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; }
+  .entry { margin-bottom: 5pt; break-inside: avoid; }
+  .tech { color: #555; font-size: 8.8pt; margin: 0 0 2pt; }
+</style>
+</head>
+<body>
+  <h1>Dimitar Fartunov</h1>
+  <p class="title">Frontend Game Developer: HTML5, PixiJS, TypeScript, Spine</p>
+  <p class="contact">Sofia, Bulgaria &nbsp;|&nbsp; <a href="mailto:dimitarfartunov@gmail.com">dimitarfartunov@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/dimitar-fartunov">linkedin.com/in/dimitar-fartunov</a> &nbsp;|&nbsp; <a href="https://dimitarportfolio.vercel.app">dimitarportfolio.vercel.app</a> &nbsp;|&nbsp; <a href="https://github.com/dimhull">github.com/dimhull</a></p>
+
+  <h2>Profile</h2>
+  <p>Frontend game developer at DreamShot, a Sofia iGaming studio, shipping browser-based HTML5 slot games in TypeScript with PixiJS v8 and Spine. I build gameplay features from start to finish and take them through code review to release. First Class BSc Computer Science graduate from the University of Hull, with a strong C# and .NET background and self-taught JavaScript and React. Looking for remote mid-level HTML5 game development roles.</p>
+
+  <h2>Experience</h2>
+  <div class="entry">
+    <div class="row"><h3>DreamShot, Sofia</h3><span class="when">July 2026 to present</span></div>
+    <p class="sub">Frontend Game Developer</p>
+    <ul>
+      <li>Build gameplay features from start to finish for released browser slot games, covering whatever each game needs: bonus rounds, Hold &amp; Win mechanics, feature state flow, tweening, sprite animation and Spine integration.</li>
+      <li>Profile performance and fix frame-rate drops, tracing cost to particle emitters and Spine rendering.</li>
+      <li>Debug rendering issues such as win-line meshes and Spine rendering with PixiJS devtools, and integrate game audio and audio events.</li>
+      <li>Ship through Git merge-request code review and iterate on reviewer feedback.</li>
+      <li>Built a team knowledge base of confirmed engine patterns, and merged the team&rsquo;s scattered Cursor AI-editor rules into one reference doc for AI-assisted development.</li>
+      <li>Released titles worked on: <em>Jackpot Hour: Hold &amp; Win</em>, <em>Break the Massive Piggy</em>, <em>Elvis Presley: Viva Las Jackpots</em>.</li>
+    </ul>
+  </div>
+
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Game development</dt><dd>PixiJS v8, Spine, HTML5 games, Canvas and WebGL rendering, game loop, tweening, sprite animation, particles, bonus and feature state flow, performance profiling, audio integration, PixiJS devtools</dd>
+    <dt>Languages</dt><dd>TypeScript, JavaScript, C#, Python, C++, C, HTML, CSS, SQL</dd>
+    <dt>Frameworks</dt><dd>React, .NET 8, ASP.NET Core, Blazor Server, Entity Framework Core, Tailwind CSS, Vite</dd>
+    <dt>Tools and process</dt><dd>Git, merge-request code review, GitHub Actions, Docker, xUnit, Cursor (AI-assisted development), technical documentation, Agile and Scrum</dd>
+    <dt>Data</dt><dd>MySQL, SQL Server, SQLite</dd>
+    <dt>Languages spoken</dt><dd>Bulgarian (native), English (fluent; three years studying in the UK)</dd>
+  </dl>
+
+  <h2>Projects</h2>
+  <div class="entry">
+    <div class="row"><h3>Recommend Me A Game</h3><span class="when">Final-year project, 2025 to 2026</span></div>
+    <p class="tech">C#, .NET 8, Blazor Server, EF Core, MySQL, RAWG API, GitHub Actions</p>
+    <p>Game recommendation web app using weighted Jaccard similarity, overlap scoring and a rating boost across a 600-game pool from the RAWG API. Two-level in-memory caching, authentication with BCrypt, wishlists, an xUnit test suite, and CI/CD with GitHub Actions.</p>
+  </div>
+  <div class="entry">
+    <div class="row"><h3>Student Scout</h3><span class="when">Team lead and Scrum master, 2024 to 2025</span></div>
+    <p class="tech">C#, WinForms, SQLite, Blazor, GitHub Actions</p>
+    <p>Led a six-person agile team through weekly sprints on a desktop app for local student discounts, with an interactive map and a companion Blazor site. Set up CI/CD with automated tests on every push and deployment to a university VM.</p>
+  </div>
+
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="row"><h3>University of Hull, UK</h3><span class="when">2023 to 2026</span></div>
+    <p class="sub">BSc Computer Science with Industrial Experience, First Class (1:1)</p>
+    <p>Modules include Distributed Systems Programming, Safety Critical Systems, Secure Digital Infrastructure, Embedded Systems, Advanced Programming (C++), Artificial Intelligence, and User Interfaces &amp; Experience.</p>
+  </div>
+  <div class="entry">
+    <div class="row"><h3>National High School for the Plastic Arts &ldquo;Dechko Uzunov&rdquo;, Industrial Design</h3><span class="when">2020 to 2023</span></div>
+  </div>
+</body>
+</html>
