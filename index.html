@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Dimitar Fartunov — BSc Computer Science, University of Hull. Software Engineer specialising in distributed systems, safety-critical software, and secure infrastructure.">
-<title>Dimitar Fartunov // Software Engineer</title>
+<meta name="description" content="Dimitar Fartunov — Junior Game Developer at Dreamshot, shipping HTML5 slot games for Octoplay with PixiJS, TypeScript and Spine. BSc Computer Science, University of Hull.">
+<title>Dimitar Fartunov // Game Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -102,7 +102,7 @@
       transition: height var(--transition);
       border-bottom: 1px solid transparent;
     }
-    .nav-links.open { height: calc(6 * 56px); border-bottom-color: var(--border); }
+    .nav-links.open { height: calc(7 * 56px); border-bottom-color: var(--border); }
     .nav-links li { width: 100%; }
     .nav-links a { display: block; padding: 1rem 2rem; font-size: 0.85rem; }
     .nav-links a::after { display: none; }
@@ -474,6 +474,38 @@
   .game-actions { display: flex; gap: 0.8rem; margin-top: 1.2rem; }
   .game-actions .btn { flex: 1; justify-content: center; padding: 0.5rem 1rem; font-size: 0.7rem; }
 
+  /* EXPERIENCE */
+  .exp-card { margin-bottom: 2rem; }
+  .exp-summary { font-size: 0.82rem; color: var(--text); line-height: 1.8; margin-top: 0.4rem; }
+  .shipped-label {
+    font-size: 0.72rem; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase;
+    margin: 0 0 1.2rem; display: flex; align-items: center; gap: 0.6rem;
+  }
+  .shipped-label::before { content: '$'; color: var(--green); }
+  .game-banner {
+    position: relative; aspect-ratio: 16 / 7; flex-shrink: 0; overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-end; padding: 1rem 1.2rem;
+  }
+  .game-banner::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(to bottom,transparent 0px,transparent 3px,rgba(0,0,0,0.14) 3px,rgba(0,0,0,0.14) 4px);
+  }
+  .game-banner-title {
+    position: relative; z-index: 1;
+    font-family: var(--font-head); font-weight: 800; color: #fff;
+    font-size: 1.15rem; line-height: 1.15; letter-spacing: -0.01em;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+  }
+  .game-banner-title small { display: block; font-family: var(--font-mono); font-weight: 500; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; margin-bottom: 0.3rem; }
+  .banner-bloodmoon { background: radial-gradient(circle at 78% 30%, #ff4d4d 0 12%, rgba(255,77,77,0.25) 22%, transparent 45%), linear-gradient(160deg,#2a0610 0%,#120309 60%,#060b12 100%); }
+  .banner-elvis     { background: radial-gradient(circle at 80% 25%, rgba(255,215,90,0.55) 0 10%, transparent 40%), linear-gradient(150deg,#3a1450 0%,#1a0b2b 55%,#060b12 100%); }
+  .banner-piggy     { background: radial-gradient(circle at 78% 35%, rgba(255,140,190,0.6) 0 12%, transparent 42%), linear-gradient(155deg,#3b1030 0%,#1b0a1c 55%,#060b12 100%); }
+  .shipped-grid { grid-template-columns: repeat(auto-fill,minmax(280px,1fr)); }
+  .badge-shipped { color: var(--orange); background: rgba(255,107,53,0.1); border: 1px solid rgba(255,107,53,0.3); }
+  .game-stats { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+  .game-stat { font-size: 0.66rem; color: var(--cyan); border: 1px solid rgba(0,212,255,0.25); border-radius: 3px; padding: 0.15rem 0.5rem; }
+
   /* CONTACT */
   .contact-shell {
     background: var(--bg-card); border: 1px solid var(--border);
@@ -546,6 +578,7 @@
   </button>
   <ul class="nav-links" id="nav-links" role="list">
     <li><a href="#about">about</a></li>
+    <li><a href="#experience">experience</a></li>
     <li><a href="#education">education</a></li>
     <li><a href="#skills">skills</a></li>
     <li><a href="#projects">projects</a></li>
@@ -568,15 +601,15 @@
     <h1 class="hero-name">Dimitar Fartunov<span class="cursor-blink" aria-hidden="true">_</span></h1>
     <div class="hero-role-line" aria-live="polite">
       <span class="prefix" aria-hidden="true">role:&nbsp;</span>
-      <span class="typed-text" id="typed-text">Software Engineer</span>
+      <span class="typed-text" id="typed-text">Junior Game Developer</span>
       <span class="type-cursor" aria-hidden="true"></span>
     </div>
     <p class="hero-desc">
-      BSc Computer Science graduate from the University of Hull, specialising in distributed systems,
-      safety-critical software, secure infrastructure, and embedded systems.
+      Junior Game Developer at Dreamshot, building and shipping HTML5 slot games for Octoplay
+      with PixiJS, TypeScript, and Spine. BSc Computer Science, University of Hull.
     </p>
     <div class="hero-actions">
-      <a href="#projects" class="btn btn-primary"><span aria-hidden="true">&#9654;</span> View Projects</a>
+      <a href="#experience" class="btn btn-primary"><span aria-hidden="true">&#9654;</span> Shipped Games</a>
       <a href="./cv.pdf" download="Dimitar_Fartunov_CV.pdf" class="btn btn-cv"><span aria-hidden="true">&#8595;</span> Download CV</a>
       <a href="#contact" class="btn btn-secondary"><span aria-hidden="true">&#9993;</span> Get In Touch</a>
     </div>
@@ -595,27 +628,143 @@
   </div>
   <div class="about-grid">
     <div class="about-text reveal reveal-delay-1">
-      <p>BSc Computer Science graduate from the University of Hull, specialising in distributed systems, safety-critical software, secure digital infrastructure, and embedded systems applications.</p>
+      <p>Front-end game developer building HTML5 games in TypeScript with PixiJS and Spine. BSc Computer Science graduate from the University of Hull, with a grounding in distributed systems, safety-critical software, secure infrastructure, and embedded systems.</p>
       <p>A background in industrial design informs a precision-focused approach to engineering &mdash; building systems that are both technically rigorous and thoughtfully crafted. I care about correctness, performance, and the reasoning behind every architectural decision.</p>
-      <p>Currently open to graduate roles in software engineering, systems development, or secure infrastructure.</p>
+      <p>Since July 2026 I&rsquo;ve been a Junior Game Developer at Dreamshot, working on slot games released under Octoplay, including <em>Jackpot Hour</em>, <em>Elvis Presley: Viva Las Jackpots</em>, and <em>Break the Massive Piggy</em>.</p>
     </div>
     <div class="about-info-block reveal reveal-delay-2">
       <div class="about-info-title">whoami</div>
       <div class="about-info-row"><span class="key">name</span><span class="val">Dimitar Fartunov</span></div>
       <div class="about-info-row"><span class="key">location</span><span class="val">Hull, East Yorkshire, UK</span></div>
+      <div class="about-info-row"><span class="key">role</span><span class="val">Junior Game Developer @ Dreamshot</span></div>
       <div class="about-info-row"><span class="key">degree</span><span class="val">BSc Computer Science</span></div>
       <div class="about-info-row"><span class="key">grade</span><span class="val">1:1 Classification</span></div>
       <div class="about-info-row"><span class="key">email</span><span class="val"><a href="mailto:dimitarfartunov@gmail.com">dimitarfartunov@gmail.com</a></span></div>
       <div class="about-info-row"><span class="key">github</span><span class="val"><a href="https://github.com/dimhull" target="_blank" rel="noopener noreferrer">dimhull</a></span></div>
       <div class="about-info-row"><span class="key">linkedin</span><span class="val"><a href="https://www.linkedin.com/in/dimitar-fartunov" target="_blank" rel="noopener noreferrer">dimitar-fartunov</a></span></div>
-      <div class="about-info-row"><span class="key">status</span><span class="val" style="color:var(--green)">&#x25CF; open to work</span></div>
+      <div class="about-info-row"><span class="key">status</span><span class="val" style="color:var(--green)">&#x25CF; shipping games</span></div>
     </div>
+  </div>
+</section>
+
+<section id="experience" aria-labelledby="experience-heading">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title" id="experience-heading">experience.log</h2>
+    <div class="section-line" aria-hidden="true"></div>
+  </div>
+  <div class="edu-card exp-card reveal reveal-delay-1">
+    <div class="edu-meta">
+      <div>
+        <div class="edu-inst">Dreamshot</div>
+        <div class="edu-degree">Junior Game Developer</div>
+      </div>
+      <div class="edu-period">Jul 2026 &ndash; Present</div>
+    </div>
+    <p class="exp-summary">Building HTML5 slot games for Octoplay in TypeScript with PixiJS and Spine. The games are released to online casinos and run in desktop and mobile browsers.</p>
+    <div class="edu-tags">
+      <span class="stack-tag">PixiJS</span>
+      <span class="stack-tag">TypeScript</span>
+      <span class="stack-tag">Spine</span>
+      <span class="stack-tag">HTML5</span>
+      <span class="stack-tag">WebGL</span>
+    </div>
+  </div>
+  <div class="shipped-label reveal">shipped titles</div>
+  <div class="games-grid shipped-grid">
+    <article class="project-card reveal reveal-delay-1" aria-label="Jackpot Hour shipped game">
+      <div class="game-banner banner-bloodmoon">
+        <h3 class="game-banner-title"><small>Hold &amp; Win</small>Jackpot Hour: Hold &amp; Win</h3>
+      </div>
+      <div class="project-body">
+        <span class="project-badge badge-shipped">Shipped &middot; Octoplay</span>
+        <div class="game-stats">
+            <span class="game-stat">5&times;3</span>
+            <span class="game-stat">6 jackpots</span>
+            <span class="game-stat">max win 3,055&times;</span>
+        </div>
+        <div class="project-desc">
+          <ul>
+            <li>Blood Moon&ndash;themed Hold &amp; Win slot</li>
+            <li>Blood Moon Collector feature gathers values during the bonus</li>
+            <li>Six jackpot tiers, from Mini (15&times;) to Ultimate (2,500&times;)</li>
+          </ul>
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">PixiJS</span>
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">Spine</span>
+          <span class="stack-tag">HTML5</span>
+        </div>
+        <div class="game-actions">
+          <a href="https://www.octoplay.com/games/jackpot-hour-hold-win" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span aria-hidden="true">&#x2197;</span> View on Octoplay</a>
+        </div>
+      </div>
+    </article>
+    <article class="project-card reveal reveal-delay-2" aria-label="Elvis Presley: Viva Las Jackpots shipped game">
+      <div class="game-banner banner-elvis">
+        <h3 class="game-banner-title"><small>Licensed IP</small>Elvis Presley: Viva Las Jackpots</h3>
+      </div>
+      <div class="project-body">
+        <span class="project-badge badge-shipped">Shipped &middot; Octoplay</span>
+        <div class="game-stats">
+            <span class="game-stat">5&times;3</span>
+            <span class="game-stat">5 jackpots</span>
+            <span class="game-stat">max win 5,120&times;</span>
+        </div>
+        <div class="project-desc">
+          <ul>
+            <li>Officially licensed Elvis Presley slot, released October 2026</li>
+            <li>Hold &amp; Win bonus with five Elvis Record jackpots (Grand 2,500&times;)</li>
+            <li>Elvis Progress levels, Elvis Multipliers, and Smash &amp; Win</li>
+          </ul>
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">PixiJS</span>
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">Spine</span>
+          <span class="stack-tag">HTML5</span>
+        </div>
+        <div class="game-actions">
+          <a href="https://www.octoplay.com/games/elvis-presley-viva-las-jackpots" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span aria-hidden="true">&#x2197;</span> View on Octoplay</a>
+        </div>
+      </div>
+    </article>
+    <article class="project-card reveal reveal-delay-3" aria-label="Break the Massive Piggy shipped game">
+      <div class="game-banner banner-piggy">
+        <h3 class="game-banner-title"><small>Smash &amp; Win</small>Break the Massive Piggy</h3>
+      </div>
+      <div class="project-body">
+        <span class="project-badge badge-shipped">Shipped &middot; Octoplay</span>
+        <div class="game-stats">
+            <span class="game-stat">5&times;3</span>
+            <span class="game-stat">5 jackpots</span>
+            <span class="game-stat">max win 4,576&times;</span>
+        </div>
+        <div class="project-desc">
+          <ul>
+            <li>Piggy Banks trigger Hold &amp; Win with Banker Piggy Collectors</li>
+            <li>Super Hold &amp; Win &ldquo;vault&rdquo; bonus round</li>
+            <li>Five jackpot tiers</li>
+          </ul>
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">PixiJS</span>
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">Spine</span>
+          <span class="stack-tag">HTML5</span>
+        </div>
+        <div class="game-actions">
+          <a href="https://www.octoplay.com/games/break-the-massive-piggy" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span aria-hidden="true">&#x2197;</span> View on Octoplay</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
 <section id="education" aria-labelledby="education-heading">
   <div class="section-header reveal">
-    <span class="section-num">02</span>
+    <span class="section-num">03</span>
     <h2 class="section-title" id="education-heading">education.log</h2>
     <div class="section-line" aria-hidden="true"></div>
   </div>
@@ -665,7 +814,7 @@
 
 <section id="skills" aria-labelledby="skills-heading">
   <div class="section-header reveal">
-    <span class="section-num">03</span>
+    <span class="section-num">04</span>
     <h2 class="section-title" id="skills-heading">tech.stack</h2>
     <div class="section-line" aria-hidden="true"></div>
   </div>
@@ -689,6 +838,7 @@
         <span class="skill-tag cyan-tag">--blazor-server</span>
         <span class="skill-tag cyan-tag">--ef-core</span>
         <span class="skill-tag cyan-tag">--pixijs-v8</span>
+        <span class="skill-tag cyan-tag">--spine</span>
         <span class="skill-tag cyan-tag">--vite</span>
       </div>
     </div>
@@ -714,6 +864,7 @@
         <span class="skill-tag">--safety-critical-systems</span>
         <span class="skill-tag">--secure-digital-infrastructure</span>
         <span class="skill-tag">--embedded-systems</span>
+        <span class="skill-tag">--html5-games</span>
         <span class="skill-tag">--webgl</span>
         <span class="skill-tag">--restful-apis</span>
         <span class="skill-tag">--agile</span>
@@ -725,7 +876,7 @@
 
 <section id="projects" aria-labelledby="projects-heading">
   <div class="section-header reveal">
-    <span class="section-num">04</span>
+    <span class="section-num">05</span>
     <h2 class="section-title" id="projects-heading">projects.dir</h2>
     <div class="section-line" aria-hidden="true"></div>
   </div>
@@ -860,7 +1011,7 @@
 
 <section id="games" aria-labelledby="games-heading">
   <div class="section-header reveal">
-    <span class="section-num">05</span>
+    <span class="section-num">06</span>
     <h2 class="section-title" id="games-heading">games.webgl</h2>
     <div class="section-line" aria-hidden="true"></div>
   </div>
@@ -981,7 +1132,7 @@
 
 <section id="contact" aria-labelledby="contact-heading">
   <div class="section-header reveal">
-    <span class="section-num">06</span>
+    <span class="section-num">07</span>
     <h2 class="section-title" id="contact-heading">contact.sh</h2>
     <div class="section-line" aria-hidden="true"></div>
   </div>
@@ -995,7 +1146,7 @@
       <div class="contact-term-title">contact.sh &mdash; dimitar@portfolio</div>
     </div>
     <div class="contact-body">
-      <p class="contact-intro">Open to graduate roles in software engineering, systems development, or secure infrastructure. If you&rsquo;re building something serious, let&rsquo;s talk.</p>
+      <p class="contact-intro">I build HTML5 games with PixiJS, TypeScript, and Spine. If you want to talk about browser games, rendering, or game feel, get in touch.</p>
       <div class="contact-links">
         <a href="mailto:dimitarfartunov@gmail.com" class="contact-link-row">
           <div class="contact-link-icon" aria-hidden="true">&#9993;</div>
@@ -1079,7 +1230,7 @@
   });
 
   function updateActiveNav() {
-    var ids = ['hero','about','education','skills','projects','games','contact'];
+    var ids = ['hero','about','experience','education','skills','projects','games','contact'];
     var current = '';
     ids.forEach(function(id) {
       var el = document.getElementById(id);
@@ -1090,7 +1241,7 @@
     });
   }
 
-  var roles = ['Software Engineer', 'Systems Developer', 'Security Researcher'];
+  var roles = ['Junior Game Developer', 'HTML5 Game Developer', 'PixiJS + TypeScript'];
   var typedEl = document.getElementById('typed-text');
   var roleIdx = 0, charIdx = 0, deleting = false;
 
